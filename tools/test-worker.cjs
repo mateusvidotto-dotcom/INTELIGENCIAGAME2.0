@@ -33,7 +33,16 @@ async function request(path, options = {}, envOverride = env, requestOrigin = or
 (async () => {
   let response = await request('/health', { method: 'GET' });
   assert.equal(response.status, 200);
-  assert.equal((await response.json()).ok, true);
+  const configuredHealth = await response.json();
+  assert.equal(configuredHealth.ok, true);
+  assert.equal(configuredHealth.configured, true);
+
+  response = await request('/health', { method: 'GET' }, { SITE_ORIGIN: origin });
+  assert.equal(response.status, 200);
+  const incompleteHealth = await response.json();
+  assert.equal(incompleteHealth.ok, true);
+  assert.equal(incompleteHealth.configured, false);
+
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), origin);
 
   response = await request('/health', { method: 'GET' }, env, 'https://attacker.example');
