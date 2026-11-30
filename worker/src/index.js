@@ -114,7 +114,14 @@ export default {
       return new Response(null, { status: 204, headers: cors });
     }
     if (request.method === "GET" && url.pathname === "/health") {
-      return json({ ok: true, service: "Mind Forge Tutor" }, 200, cors);
+      // Report configuration readiness without revealing secret values. This is
+      // a configuration check, not a live validation of the provider credential.
+      const configured = Boolean(
+        env.OPENAI_API_KEY &&
+        env.TUTOR_RATE_LIMITER &&
+        typeof env.TUTOR_RATE_LIMITER.limit === "function"
+      );
+      return json({ ok: true, configured, service: "Mind Forge Tutor" }, 200, cors);
     }
     if (request.method !== "POST" || url.pathname !== "/api/tutor") {
       return json({ error: "Rota não encontrada." }, 404, cors);
