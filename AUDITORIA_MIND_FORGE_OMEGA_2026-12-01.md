@@ -76,7 +76,7 @@ As regras permanentes do tutor passam em uma mensagem developer; pergunta e hist
 
 ### 5.3 Custo e esforço de raciocínio
 
-O padrão do Worker passa a ser gpt-6.2-sol com esforço de raciocínio medium, mais apropriado para dúvidas rotineiras. O administrador pode configurar outro modelo disponível por OPENAI_MODEL. A escolha do modelo não deve ser tratada como garantia de qualidade: as respostas ainda precisam de avaliação, fontes e supervisão.
+O padrão do Worker passa a ser gpt-6.2-sol com esforço de raciocínio medium, mais apropriado para dúvidas rotineiras. Na tabela de preços padrão consultada em 1º/12/2026, Sol custa US$ 2 por milhão de tokens de entrada e US$ 10 por milhão de saída; Astra custa US$ 8 e US$ 40, respectivamente. O administrador pode configurar outro modelo disponível por OPENAI_MODEL. Preços podem mudar; confira sempre a tabela vigente antes da implantação. A escolha do modelo não deve ser tratada como garantia de qualidade: as respostas ainda precisam de avaliação, fontes e supervisão. Referências oficiais: https://developers.openai.com/api/docs/models/gpt-6.2-sol e https://developers.openai.com/api/docs/pricing.
 
 ### 5.4 Privacidade e resiliência de envio
 
