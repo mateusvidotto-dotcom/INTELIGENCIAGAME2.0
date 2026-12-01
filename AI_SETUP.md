@@ -38,7 +38,7 @@ O arquivo `wrangler.toml` define a origem permitida e o modelo padrão. Caso o m
 
 ## Proteção e privacidade
 
-- Antes de cada envio integrado ou abertura da pergunta no ChatGPT, a interface exige que o estudante marque uma confirmação de leitura do aviso de privacidade. Isso não substitui a orientação de um responsável nem transforma o serviço em ambiente privado.
+- Antes do primeiro envio integrado ou da primeira abertura de pergunta no ChatGPT em cada abertura da tela do Tutor, a interface exige que o estudante marque uma confirmação de leitura do aviso de privacidade. Isso não substitui a orientação de um responsável nem transforma o serviço em ambiente privado.
 - Ao enviar uma pergunta ao Tutor integrado, o texto e o histórico recente saem do aparelho e são enviados ao Cloudflare Worker e ao provedor de IA. Não inclua nome completo, endereço, telefone, escola, senhas ou outros dados pessoais.
 - A interface deve mostrar este aviso antes do envio e lembrar que respostas de IA podem conter erros; confira o conteúdo em materiais confiáveis.
 
