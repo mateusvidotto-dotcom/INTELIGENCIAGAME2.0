@@ -64,6 +64,7 @@ async function main() {
   assert.ok(site.includes('Sua pergunta continua no campo'), 'uma falha de rede não pode apagar a pergunta do estudante');
   assert.ok(site.includes('signal:controller.signal'), 'a interface precisa aplicar timeout ao pedido do Tutor');
   assert.ok(site.includes('if(!consent?.checked)'), 'o envio integrado e a alternativa externa exigem confirmação de privacidade');
+  assert.ok(site.includes('u.pathname!=="/api/tutor"'), 'o endpoint salvo precisa apontar para a rota exata do Tutor');
 
   console.log('PASSOU: PWA v12 espera aceite do estudante, mantém shell de conteúdo, Tutor recebe estímulo, música oferece volume local e aviso de atualização dispensável.');
 }
