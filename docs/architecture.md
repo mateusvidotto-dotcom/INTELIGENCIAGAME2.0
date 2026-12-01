@@ -60,3 +60,12 @@ O volume ambiente é controlado por um slider e guardado em `mfo:preferences:amb
 O botão de aprofundamento do Tutor encaminha o enunciado, as alternativas, a resposta, o gabarito, a habilidade, o objetivo, a dificuldade e o estímulo resolvido pelo componente de contexto. O envio ainda depende do Worker configurado e do aviso de privacidade da interface.
 
 O painel por disciplina/habilidade usa as tentativas registradas no banco principal. Percentuais por agrupamento são omitidos quando há menos de cinco itens; isso é uma regra de apresentação, não uma estimativa estatística de proficiência.
+
+
+## Tutor pedagógico e ciclo de atualização — v2.6
+
+O Tutor recebe um dos seis modos permitidos pelo Worker (`professor`, `socratico`, `examinador`, `resolucao`, `revisor`, `mentor`). O servidor aplica fallback seguro para `professor` quando o valor não é reconhecido. As instruções permanentes ficam em uma mensagem `developer`; a pergunta e o histórico entram como conteúdo não confiável em uma mensagem `user`. O padrão configurado é `gpt-6.2-sol` com esforço `medium`, alterável por configuração.
+
+O frontend exige confirmação de leitura do aviso de privacidade antes de enviar conteúdo ao Worker ou abrir a pergunta no serviço externo. A pergunta só é removida do campo depois de uma resposta válida; a chamada tem timeout no navegador. O histórico é volátil e é limpo ao sair da tela do Tutor ou recarregar a página.
+
+A versão do app shell está em `mind-forge-shell-v12`. **Toda alteração que precise chegar aos usuários da PWA deve atualizar o identificador do cache em `service-worker.js`**, além de manter a lista `APP_SHELL` sincronizada com os recursos essenciais. A nova instalação aguarda a confirmação do estudante antes de ativar o worker.

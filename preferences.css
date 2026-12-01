@@ -30,3 +30,10 @@ html[data-mfo-theme="calmo"] :is(.hero,.hero-panel){background:#202e38!important
 html[data-mfo-motion="reduced"] *,html[data-mfo-motion="reduced"] *::before,html[data-mfo-motion="reduced"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 @media(prefers-contrast:more){:focus-visible{outline-width:4px;outline-offset:4px}}@media(forced-colors:active){button,a,input,select,textarea{forced-color-adjust:auto}}
 .mfo-preference-check{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:13px}.mfo-preference-check input{width:20px;height:20px;accent-color:var(--cyan)}
+
+/* Tutor IA — seleção pedagógica e confirmação de envio */
+.ai-privacy-confirm{display:flex;align-items:flex-start;gap:11px;margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:rgba(104,217,232,.06);color:var(--muted);font-size:12px;line-height:1.55}
+.ai-privacy-confirm input{flex:0 0 20px;width:20px;height:20px;margin:1px 0 0;accent-color:var(--cyan)}
+#ai-mode{width:100%;min-height:42px}
+.ai-quick{display:flex;flex-wrap:wrap;gap:8px}
+.ai-quick .btn{min-height:40px}

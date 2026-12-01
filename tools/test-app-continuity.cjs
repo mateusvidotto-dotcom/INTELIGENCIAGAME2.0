@@ -18,7 +18,7 @@ async function main() {
   };
   const caches = {
     async open(name) {
-      assert.equal(name, 'mind-forge-shell-v11');
+      assert.equal(name, 'mind-forge-shell-v12');
       return { async addAll(files) { cachedFiles = files.slice(); } };
     },
     async keys() { return []; },
@@ -57,8 +57,16 @@ async function main() {
   assert.ok(html.includes('id="app-update-notice"') && html.includes('id="update-app-now"'), 'o aviso de atualização deve estar disponível na interface');
   assert.ok(site.includes('id==="dismiss-app-update"'), 'o aviso pode ser dispensado sem atualizar');
   assert.ok(site.includes('id==="mfo-music-volume"'), 'o slider de volume deve ser operável');
+  assert.ok(site.includes('let view="home",path="vestibular"'), 'a rota Estudar deve abrir uma trilha real, não a unidade legada de inglês');
+  assert.ok(site.includes('id="ai-mode"'), 'o Tutor deve permitir selecionar o modo pedagógico');
+  assert.ok(site.includes('id="ai-privacy-confirm"'), 'o Tutor deve exigir confirmação explícita antes do envio externo');
+  assert.ok(site.includes('mode,question,history:aiHistory.slice(-8)'), 'o modo pedagógico deve seguir no payload do Tutor');
+  assert.ok(site.includes('Sua pergunta continua no campo'), 'uma falha de rede não pode apagar a pergunta do estudante');
+  assert.ok(site.includes('signal:controller.signal'), 'a interface precisa aplicar timeout ao pedido do Tutor');
+  assert.ok(site.includes('if(!consent?.checked)'), 'o envio integrado e a alternativa externa exigem confirmação de privacidade');
+  assert.ok(site.includes('u.pathname!=="/api/tutor"'), 'o endpoint salvo precisa apontar para a rota exata do Tutor');
 
-  console.log('PASSOU: PWA v11 espera aceite do estudante, mantém shell de conteúdo, Tutor recebe estímulo, música oferece volume local e aviso de atualização dispensável.');
+  console.log('PASSOU: PWA v12 aguarda aceite, Tutor contextual oferece seis modos e confirmação de privacidade, mantém a pergunta em falhas; controles de áudio e cache verificados.');
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });

@@ -33,7 +33,16 @@ async function request(path, options = {}, envOverride = env, requestOrigin = or
 (async () => {
   let response = await request('/health', { method: 'GET' });
   assert.equal(response.status, 200);
-  assert.equal((await response.json()).ok, true);
+  const configuredHealth = await response.json();
+  assert.equal(configuredHealth.ok, true);
+  assert.equal(configuredHealth.configured, true);
+
+  response = await request('/health', { method: 'GET' }, { SITE_ORIGIN: origin });
+  assert.equal(response.status, 200);
+  const incompleteHealth = await response.json();
+  assert.equal(incompleteHealth.ok, true);
+  assert.equal(incompleteHealth.configured, false);
+
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), origin);
 
   response = await request('/health', { method: 'GET' }, env, 'https://attacker.example');
@@ -63,14 +72,34 @@ async function request(path, options = {}, envOverride = env, requestOrigin = or
   response = await request('/api/tutor', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ question: 'Explique uma função.', area: 'Programação', history: [{ role: 'user', content: 'Contexto anterior' }] })
+    body: JSON.stringify({ question: 'Explique uma função.', area: 'Programação', mode: 'socratico', history: [{ role: 'user', content: 'Contexto anterior' }] })
   });
   assert.equal(response.status, 200);
   assert.equal((await response.json()).answer, 'Vamos resolver passo a passo.');
   assert.equal(upstreamCalls, 1);
   assert.equal(upstreamPayload.store, false);
   assert.equal(upstreamPayload.model, 'test-model');
-  assert.ok(upstreamPayload.instructions.includes('conteúdo não confiável'));
+  assert.equal(upstreamPayload.reasoning.effort, 'medium');
+  assert.equal(upstreamPayload.input[0].role, 'developer');
+  assert.ok(upstreamPayload.input[0].content.includes('conteúdo não confiável'));
+  assert.equal(upstreamPayload.input[1].role, 'user');
+  const studentInput = JSON.parse(upstreamPayload.input[1].content);
+  assert.equal(studentInput.pedagogical_mode, 'socratico');
+  assert.equal(studentInput.area, 'Programação');
+  assert.equal(studentInput.student_question, 'Explique uma função.');
+
+  const defaultModelEnv = { ...env };
+  delete defaultModelEnv.OPENAI_MODEL;
+  response = await request('/api/tutor', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: 'Quero revisar meu conceito.', mode: 'modo-inválido' })
+  }, defaultModelEnv);
+  assert.equal(response.status, 200);
+  assert.equal(upstreamCalls, 2);
+  assert.equal(upstreamPayload.model, 'gpt-6.2-sol');
+  const fallbackInput = JSON.parse(upstreamPayload.input[1].content);
+  assert.equal(fallbackInput.pedagogical_mode, 'professor', 'modo inválido deve voltar ao padrão seguro');
 
   response = await request('/api/tutor', {
     method: 'POST',
@@ -82,13 +111,13 @@ async function request(path, options = {}, envOverride = env, requestOrigin = or
   });
   assert.equal(response.status, 429);
   assert.equal(response.headers.get('Retry-After'), '60');
-  assert.equal(upstreamCalls, 1, 'A requisição bloqueada não deve chegar ao provedor.');
+  assert.equal(upstreamCalls, 2, 'A requisição bloqueada não deve chegar ao provedor.');
 
   response = await request('/api/tutor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: 'falha no limite' }) }, { ...env, TUTOR_RATE_LIMITER: { async limit() { throw new Error('indisponível'); } } });
   assert.equal(response.status, 503);
-  assert.equal(upstreamCalls, 1, 'Falha no limitador também deve bloquear chamadas pagas.');
+  assert.equal(upstreamCalls, 2, 'Falha no limitador também deve bloquear chamadas pagas.');
 
-  console.log('PASSOU: Tutor Worker — CORS, rotas, JSON, limite de corpo, segredo, timeout configurado e limite obrigatório e bloqueio seguro.');
+  console.log('PASSOU: Tutor Worker — CORS, rotas, JSON, limite de corpo, segredo, timeout, modos pedagógicos validados, formato developer/user, modelo padrão econômico e limite obrigatório.');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;
