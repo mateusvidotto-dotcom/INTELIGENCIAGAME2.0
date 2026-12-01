@@ -136,3 +136,14 @@ Ao pedir aprofundamento ao Tutor, a interface inclui a área, a unidade, o objet
 A música ambiente continua sendo sintetizada localmente pelo navegador e depende de ativação explícita. Agora há controle de volume com persistência local e estado acessível no botão de música.
 
 O painel de desempenho também apresenta tentativas por disciplina e habilidade, além de temas com erros registrados. Os percentuais por grupo só aparecem a partir de cinco tentativas e são descritos como indicadores de atividade, não como diagnóstico de domínio.
+
+
+## Estabilidade, Tutor IA e atualização offline — v2.6
+
+Esta fase de manutenção adiciona seis modos pedagógicos ao Tutor (Professor, Socrático, Examinador, Resolução, Revisor e Mentor), valida os modos no Worker e separa as instruções permanentes do conteúdo enviado pelo estudante. O padrão do Worker passa a usar `gpt-6.2-sol` com esforço `medium`; o administrador ainda pode configurar outro modelo disponível em `OPENAI_MODEL`.
+
+A interface exige confirmação de leitura do aviso de privacidade antes de encaminhar texto ao Worker ou abrir a pergunta no ChatGPT. A pergunta permanece no campo quando a rede falha, e a interface aplica um timeout próprio. O histórico é temporário: existe apenas enquanto a tela do Tutor permanece aberta e é descartado ao sair dela ou recarregar.
+
+A PWA passa a usar o cache `mind-forge-shell-v12`. Em cada lançamento futuro, a versão do cache deve ser elevada em `service-worker.js` sempre que os arquivos do app shell mudarem; a nova versão aguarda o aceite do estudante antes de substituir a sessão ativa.
+
+**Estado de implantação:** as alterações desta seção estão sendo preparadas em uma branch de revisão. Elas ainda não fazem parte da `main` nem estão publicadas no GitHub Pages. A integração real do Worker continua dependendo da configuração da conta Cloudflare e de um teste com credencial válida.
