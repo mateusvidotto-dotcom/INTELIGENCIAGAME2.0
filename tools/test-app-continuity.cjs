@@ -66,7 +66,7 @@ async function main() {
   assert.ok(site.includes('if(!consent?.checked)'), 'o envio integrado e a alternativa externa exigem confirmação de privacidade');
   assert.ok(site.includes('u.pathname!=="/api/tutor"'), 'o endpoint salvo precisa apontar para a rota exata do Tutor');
 
-  console.log('PASSOU: PWA v12 espera aceite do estudante, mantém shell de conteúdo, Tutor recebe estímulo, música oferece volume local e aviso de atualização dispensável.');
+  console.log('PASSOU: PWA v12 aguarda aceite, Tutor contextual oferece seis modos e confirmação de privacidade, mantém a pergunta em falhas; controles de áudio e cache verificados.');
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });
