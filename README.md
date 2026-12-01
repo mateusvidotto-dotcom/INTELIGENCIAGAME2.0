@@ -1,4 +1,4 @@
-# MIND FORGE OMEGA ∞ — v2.5 · Quatro pilares de aprendizagem
+# MIND FORGE OMEGA ∞ — v2.6 (em revisão) · Quatro pilares de aprendizagem
 
 Plataforma pessoal de aprendizagem e treinamento intelectual. Preserva o conteúdo e os laboratórios existentes; oferece quatro pilares conectados: inglês, preparação acadêmica, matemática olímpica e lógica/programação. O objetivo é domínio progressivo, não competição.
 
